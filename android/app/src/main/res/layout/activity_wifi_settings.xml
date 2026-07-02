@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bg_primary">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:paddingStart="20dp" android:paddingEnd="20dp"
+        android:paddingTop="52dp" android:paddingBottom="12dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="‹ Назад" android:textSize="17sp" android:textColor="@color/accent"
+            android:onClick="onBackClick" android:clickable="true" android:focusable="true"/>
+    </LinearLayout>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="WiFi настройки" android:textSize="28sp" android:textStyle="bold"
+        android:textColor="@color/text_primary" android:layout_marginStart="20dp" android:layout_marginBottom="20dp"/>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:clipToPadding="false" android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingBottom="20dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="ТЕКУЩЕЕ ПОДКЛЮЧЕНИЕ" android:textSize="13sp" android:textAllCaps="true"
+                android:textColor="@color/text_secondary" android:layout_marginBottom="8dp"/>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                app:cardCornerRadius="14dp" app:cardElevation="0dp" app:strokeWidth="0dp"
+                app:cardBackgroundColor="@color/bg_card" android:layout_marginBottom="20dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Режим" android:textSize="15sp"
+                            android:textColor="@color/text_primary"/>
+                        <TextView android:id="@+id/tvWifiMode" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="—"
+                            android:textSize="15sp" android:textColor="@color/text_secondary"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Сеть" android:textSize="15sp"
+                            android:textColor="@color/text_primary"/>
+                        <TextView android:id="@+id/tvWifiSsid" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="—"
+                            android:textSize="15sp" android:textColor="@color/text_secondary"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="IP" android:textSize="15sp"
+                            android:textColor="@color/text_primary"/>
+                        <TextView android:id="@+id/tvWifiIp" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="—"
+                            android:textSize="15sp" android:textColor="@color/text_secondary" android:fontFamily="monospace"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Сигнал" android:textSize="15sp"
+                            android:textColor="@color/text_primary"/>
+                        <TextView android:id="@+id/tvWifiRssi" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="—"
+                            android:textSize="15sp" android:textColor="@color/text_secondary"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center_vertical" android:layout_marginBottom="8dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="ДОСТУПНЫЕ WiFi СЕТИ" android:textSize="13sp"
+                    android:textAllCaps="true" android:textColor="@color/text_secondary"/>
+                <ProgressBar android:id="@+id/progressScan" android:layout_width="20dp"
+                    android:layout_height="20dp" android:visibility="gone" android:layout_marginEnd="8dp"/>
+                <Button android:id="@+id/btnScan" android:layout_width="wrap_content"
+                    android:layout_height="36dp" android:text="Обновить" android:textSize="13sp"
+                    android:textAllCaps="false" android:textColor="@color/accent"
+                    android:background="@android:color/transparent" android:minWidth="0dp"
+                    android:paddingStart="8dp" android:paddingEnd="8dp"/>
+            </LinearLayout>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                app:cardCornerRadius="14dp" app:cardElevation="0dp" app:strokeWidth="0dp"
+                app:cardBackgroundColor="@color/bg_card" android:layout_marginBottom="20dp">
+                <ListView android:id="@+id/lvNetworks" android:layout_width="match_parent"
+                    android:layout_height="250dp" android:divider="@color/divider"
+                    android:dividerHeight="0.5dp" android:paddingStart="16dp" android:paddingEnd="16dp"/>
+            </com.google.android.material.card.MaterialCardView>
+
+            <Button android:id="@+id/btnReset" android:layout_width="match_parent"
+                android:layout_height="50dp" android:text="Забыть сеть и вернуться в AP"
+                android:textColor="@color/status_red" android:textSize="15sp" android:textAllCaps="false"
+                android:background="@drawable/btn_secondary" android:stateListAnimator="@null"
+                android:visibility="gone"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

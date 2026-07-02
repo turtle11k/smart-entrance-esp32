@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg_primary" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:paddingStart="20dp" android:paddingEnd="20dp"
+            android:paddingTop="52dp" android:paddingBottom="12dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="‹ Назад" android:textSize="17sp" android:textColor="@color/accent"
+                android:onClick="onBackClick" android:clickable="true" android:focusable="true"/>
+            <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1"/>
+            <TextView android:id="@+id/tvLedStatus" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="—" android:background="@drawable/status_pill"
+                android:textColor="@color/text_secondary" android:textSize="12sp"/>
+        </LinearLayout>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Освещение" android:textSize="28sp" android:textStyle="bold"
+            android:textColor="@color/text_primary" android:layout_marginStart="20dp" android:layout_marginBottom="20dp"/>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginStart="20dp" android:layout_marginEnd="20dp" android:layout_marginBottom="12dp"
+            app:cardCornerRadius="16dp" app:cardElevation="0dp" app:strokeWidth="0dp" app:cardBackgroundColor="@color/bg_card">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="20dp" android:gravity="center_horizontal">
+                <ImageView android:id="@+id/imageView" android:layout_width="80dp" android:layout_height="80dp"
+                    android:layout_marginBottom="16dp" app:srcCompat="@drawable/bulb1"/>
+                <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switch1"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Включить освещение" android:textSize="17sp" android:textColor="@color/text_primary"/>
+                <TextView android:id="@+id/tvAutoHint" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Управляется датчиком движения" android:textSize="13sp"
+                    android:textColor="@color/status_orange" android:layout_marginTop="8dp" android:visibility="gone"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginStart="20dp" android:layout_marginEnd="20dp" android:layout_marginBottom="12dp"
+            app:cardCornerRadius="16dp" app:cardElevation="0dp" app:strokeWidth="0dp" app:cardBackgroundColor="@color/bg_card">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="20dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Яркость" android:textSize="13sp" android:textColor="@color/text_secondary"
+                    android:layout_marginBottom="12dp"/>
+                <SeekBar android:id="@+id/seekBar" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:max="255" android:progressTint="@color/accent" android:thumbTint="@color/accent"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginStart="20dp" android:layout_marginEnd="20dp" android:layout_marginBottom="12dp"
+            app:cardCornerRadius="16dp" app:cardElevation="0dp" app:strokeWidth="0dp" app:cardBackgroundColor="@color/bg_card">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="20dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Цветовая температура" android:textSize="13sp" android:textColor="@color/text_secondary"
+                    android:layout_marginBottom="8dp"/>
+                <Spinner android:id="@+id/spinner" android:layout_width="match_parent" android:layout_height="48dp"
+                    android:entries="@array/choseeLight" android:background="@drawable/card_bg" android:padding="8dp"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginStart="20dp" android:layout_marginEnd="20dp" android:layout_marginBottom="32dp"
+            app:cardCornerRadius="16dp" app:cardElevation="0dp" app:strokeWidth="0dp" app:cardBackgroundColor="@color/bg_card">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="20dp">
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center_vertical">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Автоматический режим" android:textSize="17sp" android:textColor="@color/text_primary"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Свет по датчику движения" android:textSize="13sp"
+                            android:textColor="@color/text_secondary" android:layout_marginTop="2dp"/>
+                    </LinearLayout>
+                    <CheckBox android:id="@+id/cbAutoLight" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:buttonTint="@color/accent"/>
+                </LinearLayout>
+
+                <TextView android:id="@+id/tvTimeoutLabel" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="Выключить свет через"
+                    android:textSize="15sp" android:textColor="@color/text_primary"
+                    android:layout_marginTop="16dp" android:visibility="gone"/>
+                <Spinner android:id="@+id/spinnerTimeout" android:layout_width="match_parent"
+                    android:layout_height="48dp" android:layout_marginTop="8dp"
+                    android:background="@drawable/card_bg" android:padding="8dp" android:visibility="gone"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bg_primary">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:paddingStart="20dp" android:paddingEnd="20dp"
+        android:paddingTop="52dp" android:paddingBottom="12dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="‹ Назад" android:textSize="17sp" android:textColor="@color/accent"
+            android:onClick="onBackClick" android:clickable="true" android:focusable="true"/>
+        <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1"/>
+        <TextView android:id="@+id/tvTempStatus" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="—" android:background="@drawable/status_pill"
+            android:textColor="@color/text_secondary" android:textSize="12sp"/>
+    </LinearLayout>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Датчики среды" android:textSize="28sp" android:textStyle="bold"
+        android:textColor="@color/text_primary" android:layout_marginStart="20dp" android:layout_marginBottom="20dp"/>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:clipToPadding="false" android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingBottom="20dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp" app:cardElevation="0dp" app:strokeWidth="0dp"
+                app:cardBackgroundColor="@color/bg_card" android:layout_marginBottom="12dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:padding="20dp" android:baselineAligned="false">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Температура" android:textSize="13sp" android:textColor="@color/text_secondary"/>
+                        <TextView android:id="@+id/tvTemperature" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="— °C" android:textSize="36sp"
+                            android:textStyle="bold" android:textColor="@color/text_primary"/>
+                    </LinearLayout>
+                    <View android:layout_width="0.5dp" android:layout_height="match_parent" android:background="@color/divider"/>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Влажность" android:textSize="13sp" android:textColor="@color/text_secondary"/>
+                        <TextView android:id="@+id/tvHumidity" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="— %" android:textSize="36sp"
+                            android:textStyle="bold" android:textColor="@color/accent"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp" app:cardElevation="0dp" app:strokeWidth="0dp"
+                app:cardBackgroundColor="@color/bg_card" android:layout_marginBottom="12dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="20dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Качество воздуха" android:textSize="13sp" android:textColor="@color/text_secondary"
+                        android:layout_marginBottom="8dp"/>
+                    <TextView android:id="@+id/tvAirQuality" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="—" android:textSize="28sp"
+                        android:textStyle="bold" android:textColor="@color/status_green"/>
+                    <TextView android:id="@+id/tvAirPpm" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="" android:textColor="@color/text_tertiary"
+                        android:textSize="13sp" android:layout_marginTop="4dp"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="ИСТОРИЯ ИЗМЕРЕНИЙ" android:textSize="13sp" android:textAllCaps="true"
+                android:textColor="@color/text_secondary" android:layout_marginTop="8dp" android:layout_marginBottom="8dp"/>
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp" app:cardElevation="0dp" app:strokeWidth="0dp"
+                app:cardBackgroundColor="@color/bg_card">
+                <ListView android:id="@+id/lvTemperature" android:layout_width="match_parent"
+                    android:layout_height="300dp" android:divider="@color/divider" android:dividerHeight="0.5dp"
+                    android:paddingStart="16dp" android:paddingEnd="16dp"/>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

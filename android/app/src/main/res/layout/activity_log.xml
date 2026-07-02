@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bg_primary">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:paddingStart="20dp" android:paddingEnd="20dp"
+        android:paddingTop="52dp" android:paddingBottom="12dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="‹ Назад" android:textSize="17sp" android:textColor="@color/accent"
+            android:onClick="onBackClick" android:clickable="true" android:focusable="true"/>
+        <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1"/>
+        <ProgressBar android:id="@+id/progressLog" android:layout_width="20dp"
+            android:layout_height="20dp" android:visibility="gone" android:layout_marginEnd="8dp"/>
+        <Button android:id="@+id/btnRefresh" android:layout_width="wrap_content"
+            android:layout_height="36dp" android:text="Обновить" android:textSize="13sp"
+            android:textAllCaps="false" android:textColor="@color/accent"
+            android:background="@android:color/transparent"/>
+    </LinearLayout>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Логи ESP32" android:textSize="28sp" android:textStyle="bold"
+        android:textColor="@color/text_primary" android:layout_marginStart="20dp" android:layout_marginBottom="12dp"/>
+
+    <CheckBox android:id="@+id/cbAutoRefresh" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:text="Автообновление (3 сек)"
+        android:textSize="15sp" android:textColor="@color/text_primary"
+        android:buttonTint="@color/accent" android:checked="true"
+        android:layout_marginStart="20dp" android:layout_marginBottom="12dp"/>
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:layout_marginStart="20dp" android:layout_marginEnd="20dp" android:layout_marginBottom="20dp"
+        app:cardCornerRadius="14dp" app:cardElevation="0dp" app:strokeWidth="0dp"
+        app:cardBackgroundColor="@color/bg_card">
+        <ListView android:id="@+id/lvLog" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:divider="@color/divider"
+            android:dividerHeight="0.5dp" android:paddingStart="12dp" android:paddingEnd="12dp"/>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>
